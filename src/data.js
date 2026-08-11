@@ -1,5 +1,5 @@
 export const person = {
-  name: 'Hiremut Sai Kshitij',
+  name: 'Hiremutt Sai Kshitij',
   role: 'B.Tech Computer Science & Information Technology Student',
   photo: '/media/profile.jpg',
   email: 'kshitij.sai@gmail.com',
@@ -7,7 +7,7 @@ export const person = {
   phoneHref: 'tel:+919392109081',
   linkedin: 'Hiremut Sai Kshitij',
   linkedinUrl: 'https://www.linkedin.com/in/hiremut-sai-kshitij',
-  location: 'Flat No. 203, Doctor\'s Colony, LB Nagar, Hyderabad 500035',
+  location: 'LB Nagar, Hyderabad',
   college: 'MVSR Engineering College',
   cgpa: '8.0',
 }
