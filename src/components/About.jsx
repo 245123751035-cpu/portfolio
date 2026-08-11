@@ -5,8 +5,6 @@ const facts = [
   ['Current', 'Pursuing B.Tech · CS & IT'],
   ['College', person.college],
   ['Email', person.email],
-  ['Phone', person.phone],
-  ['Address', person.location],
 ]
 
 export default function About() {
@@ -25,7 +23,7 @@ export default function About() {
         <div className="about-grid">
           <div className="about-copy reveal" style={{ '--d': '120ms' }}>
             <p>
-              I am a third-year Computer Science &amp; Information Technology student at{' '}
+              I am a final-year Computer Science &amp; Information Technology student at{' '}
               <strong>{person.college}</strong> with a current CGPA of <strong>{person.cgpa}</strong>.
               My journey combines academic learning with hands-on projects, national-level training,
               and a passion for building things that solve real problems.

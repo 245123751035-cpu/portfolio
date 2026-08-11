@@ -3,11 +3,8 @@ export const person = {
   role: 'B.Tech Computer Science & Information Technology Student',
   photo: '/media/profile.jpg',
   email: 'kshitij.sai@gmail.com',
-  phone: '9392109081',
-  phoneHref: 'tel:+919392109081',
   linkedin: 'Hiremut Sai Kshitij',
   linkedinUrl: 'https://www.linkedin.com/in/hiremut-sai-kshitij',
-  location: 'LB Nagar, Hyderabad',
   college: 'MVSR Engineering College',
   cgpa: '8.0',
 }
@@ -16,7 +13,7 @@ export const education = [
   {
     degree: 'B.Tech — Computer Science & Information Technology',
     institution: 'MVSR Engineering College, Hyderabad',
-    detail: 'Year 3 / 4 · Semester 6',
+    detail: 'Year 4 / 4 · Semester 7',
     score: '8.0 CGPA',
   },
   {
