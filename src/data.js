@@ -11,7 +11,7 @@ export const person = {
 
 export const education = [
   {
-    degree: 'B.Tech — Computer Science & Information Technology',
+    degree: 'B.Tech · CS & IT',
     institution: 'MVSR Engineering College, Hyderabad',
     detail: 'Year 4 / 4 · Semester 7',
     score: '8.0 CGPA',

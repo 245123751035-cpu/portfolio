@@ -58,8 +58,8 @@ export default function About() {
           {education.map((e, i) => (
             <article className="card edu-card reveal" key={e.degree} style={{ '--d': `${200 + i * 100}ms` }}>
               <div className="edu-top">
-                <h3>{e.degree}</h3>
                 <span className="score">{e.score}</span>
+                <h3>{e.degree}</h3>
               </div>
               <p className="sub">{e.institution}</p>
               <p>{e.detail}</p>
