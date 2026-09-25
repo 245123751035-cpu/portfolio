@@ -21,12 +21,14 @@ export const education = [
     institution: 'Sri Chaitanya Junior College',
     detail: 'Science — MPC',
     score: '81%',
+    link: '/media/education/intermediate-marksheet.pdf',
   },
   {
     degree: 'Schooling (ICSE)',
     institution: 'Johnson Grammar School',
     detail: 'Secondary education',
     score: '80%',
+    link: '/media/education/class-10-marksheet.pdf',
   },
 ]
 
@@ -46,6 +48,20 @@ export const skills = [
 ]
 
 export const projects = [
+  {
+    name: 'Tata Forage — Retail Data Visualisation',
+    tag: 'Data Analytics Project',
+    media: [
+      '/media/projects/tata-revenue-trend.png',
+      '/media/projects/tata-country-revenue.png',
+      '/media/projects/tata-top-customers.png',
+      '/media/projects/tata-global-demand.png',
+    ],
+    githubUrl: 'https://github.com/245123751035-cpu/Tata-Forage-Task3',
+    certificateUrl: '/media/projects/tata-forage-certificate.pdf',
+    description:
+      'A Forage data visualisation project analysing 541,909 retail transactions to identify revenue trends, leading international markets, high-value customers, and global demand patterns.',
+  },
   {
     name: 'ClickConnect — Mini Instagram',
     tag: 'Full-Stack Web Project',

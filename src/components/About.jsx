@@ -63,6 +63,11 @@ export default function About() {
               </div>
               <p className="sub">{e.institution}</p>
               <p>{e.detail}</p>
+              {e.link && (
+                <a className="document-link" href={e.link} target="_blank" rel="noreferrer">
+                  View marksheet &#8599;
+                </a>
+              )}
             </article>
           ))}
         </div>
