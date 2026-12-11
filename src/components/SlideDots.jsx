@@ -1,7 +1,7 @@
 export default function SlideDots({ ids, active, onSelect }) {
   return (
     <div
-      className={`slide-dots${active === 'top' ? ' over-dark' : ''}`}
+      className="slide-dots"
       role="tablist"
       aria-label="Sections"
     >

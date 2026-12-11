@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react'
+// Ambient constellation only — no cursor tracking.
 
 export default function ParticleBackground({
-  primary = '#818cf8',
-  lineColor = 'rgba(129, 140, 248, 0.24)',
   linkDistance = 130,
 }) {
   const canvasRef = useRef(null)
@@ -13,7 +12,6 @@ export default function ParticleBackground({
     let raf = 0
     let particles = []
     let running = true
-    const mouse = { x: null, y: null }
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     const init = () => {
@@ -47,17 +45,6 @@ export default function ParticleBackground({
         if (p.y < -10) p.y = h + 10
         if (p.y > h + 10) p.y = -10
 
-        if (mouse.x !== null && !reduced) {
-          const dx = p.x - mouse.x
-          const dy = p.y - mouse.y
-          const d = Math.hypot(dx, dy)
-          if (d < 150 && d > 0.01) {
-            const force = ((150 - d) / 150) * 0.02
-            p.vx += (dx / d) * force
-            p.vy += (dy / d) * force
-          }
-        }
-
         const speed = Math.hypot(p.vx, p.vy)
         if (speed > 1.2) {
           p.vx = (p.vx / speed) * 1.2
@@ -66,7 +53,7 @@ export default function ParticleBackground({
 
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.5)'
+        ctx.fillStyle = 'rgba(243, 237, 227, 0.45)'
         ctx.fill()
       }
 
@@ -82,32 +69,11 @@ export default function ParticleBackground({
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
             ctx.lineTo(b.x, b.y)
-            ctx.strokeStyle = `rgba(129, 140, 248, ${alpha})`
+            ctx.strokeStyle = `rgba(201, 164, 108, ${alpha})`
             ctx.lineWidth = 0.7
             ctx.stroke()
           }
         }
-      }
-
-      if (mouse.x !== null && !reduced) {
-        for (const p of particles) {
-          const d = Math.hypot(p.x - mouse.x, p.y - mouse.y)
-          if (d < 160) {
-            ctx.beginPath()
-            ctx.moveTo(p.x, p.y)
-            ctx.lineTo(mouse.x, mouse.y)
-            ctx.strokeStyle = `rgba(165, 180, 252, ${(1 - d / 160) * 0.4})`
-            ctx.lineWidth = 0.8
-            ctx.stroke()
-          }
-        }
-        ctx.beginPath()
-        ctx.arc(mouse.x, mouse.y, 3, 0, Math.PI * 2)
-        ctx.fillStyle = primary
-        ctx.shadowColor = primary
-        ctx.shadowBlur = 12
-        ctx.fill()
-        ctx.shadowBlur = 0
       }
     }
 
@@ -115,16 +81,6 @@ export default function ParticleBackground({
       if (!running) return
       draw()
       raf = requestAnimationFrame(loop)
-    }
-
-    const onMove = (e) => {
-      const rect = canvas.getBoundingClientRect()
-      mouse.x = e.clientX - rect.left
-      mouse.y = e.clientY - rect.top
-    }
-    const onLeave = () => {
-      mouse.x = null
-      mouse.y = null
     }
 
     const observer = new IntersectionObserver(
@@ -166,8 +122,6 @@ export default function ParticleBackground({
       raf = requestAnimationFrame(loop)
     }
     window.addEventListener('resize', onResize)
-    window.addEventListener('pointermove', onMove)
-    window.addEventListener('pointerleave', onLeave)
     document.addEventListener('visibilitychange', onVis)
 
     return () => {
@@ -175,11 +129,9 @@ export default function ParticleBackground({
       cancelAnimationFrame(raf)
       observer.disconnect()
       window.removeEventListener('resize', onResize)
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerleave', onLeave)
       document.removeEventListener('visibilitychange', onVis)
     }
-  }, [primary, lineColor, linkDistance])
+  }, [linkDistance])
 
   return <canvas ref={canvasRef} className="particles" aria-hidden="true" />
 }
